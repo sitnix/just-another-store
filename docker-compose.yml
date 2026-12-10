@@ -80,7 +80,7 @@ services:
 #      - "6379:6379"
     volumes:
       - redis_data:/data
-      - ./confs/redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - ./confs/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro,z
     init: true
     cgroup: private
     security_opt:
@@ -188,10 +188,10 @@ services:
         aliases:
           - mysql
   php:
-    image: quay.io/bitrix24/php:8.2.36-fpm-v1-alpine
+    # image: quay.io/bitrix24/php:8.2.36-fpm-v1-alpine
     #image: quay.io/bitrix24/php:8.3.37-fpm-v1-alpine
     #image: quay.io/bitrix24/php:8.4.28-fpm-v1-alpine
-    #image: quay.io/bitrix24/php:8.5.13-fpm-v1-alpine
+    image: quay.io/bitrix24/php:8.5.13-fpm-v1-alpine
     container_name: dev_php
     restart: unless-stopped
     env_file:
@@ -200,10 +200,10 @@ services:
 #    ports:
 #      - "9000:9000"
     volumes:
-      - ./confs/php82/etc/:/usr/local/etc/
-      #- ./confs/php83/etc/:/usr/local/etc/
-      #- ./confs/php84/etc/:/usr/local/etc/
-      #- ./confs/php85/etc/:/usr/local/etc/
+      # - ./confs/php82/etc/:/usr/local/etc/:ro,z
+      #- ./confs/php83/etc/:/usr/local/etc/:ro,z
+      #- ./confs/php84/etc/:/usr/local/etc/:ro,z
+      - ./confs/php85/etc/:/usr/local/etc/:ro,z
       - www_data:/opt/www/
       - bxtemp_data:/opt/.bx_temp/
       - msmtp_data:/opt/msmtp/
@@ -243,7 +243,7 @@ services:
       - "8588:80"
       - "8589:443"
     volumes:
-      - ./confs/nginx/:/etc/nginx/
+      - ./confs/nginx/:/etc/nginx/:ro,z
       - www_data:/opt/www/
       - bxtemp_data:/opt/.bx_temp/
       - ssl_data:/ssl/
@@ -348,7 +348,7 @@ services:
     env_file:
       - .env
     volumes:
-      - ./confs/sphinx/sphinx.conf:/opt/sphinx/conf/sphinx.conf
+      - ./confs/sphinx/sphinx.conf:/opt/sphinx/conf/sphinx.conf:ro,z
       - sphinx_lib_data:/opt/sphinx/lib
       - sphinx_binlogs_data:/opt/sphinx/binlogs
     init: true
@@ -372,10 +372,10 @@ services:
         aliases:
           - sphinx
   cron:
-    image: quay.io/bitrix24/php:8.2.36-fpm-v1-alpine
+    # image: quay.io/bitrix24/php:8.2.36-fpm-v1-alpine
     #image: quay.io/bitrix24/php:8.3.37-fpm-v1-alpine
     #image: quay.io/bitrix24/php:8.4.28-fpm-v1-alpine
-    #image: quay.io/bitrix24/php:8.5.13-fpm-v1-alpine
+    image: quay.io/bitrix24/php:8.5.13-fpm-v1-alpine
     container_name: dev_cron
     restart: unless-stopped
     command: crond -f -d 8
@@ -386,10 +386,10 @@ services:
 #    ports:
 #      - "9001:9000"
     volumes:
-      - ./confs/php82/etc/:/usr/local/etc/
-      #- ./confs/php83/etc/:/usr/local/etc/
-      #- ./confs/php84/etc/:/usr/local/etc/
-      #- ./confs/php85/etc/:/usr/local/etc/
+      # - ./confs/php82/etc/:/usr/local/etc/:ro,z
+      #- ./confs/php83/etc/:/usr/local/etc/:ro,z
+      #- ./confs/php84/etc/:/usr/local/etc/:ro,z
+      - ./confs/php85/etc/:/usr/local/etc/:ro,z
       - www_data:/opt/www/
       - bxtemp_data:/opt/.bx_temp/
       - msmtp_data:/opt/msmtp/
