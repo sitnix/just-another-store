@@ -1,2 +1,3 @@
 __bitrix_volumes/
 *.tar*
+**/*.xml
