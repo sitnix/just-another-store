@@ -79,7 +79,7 @@ services:
 #    ports:
 #      - "6379:6379"
     volumes:
-      - ./__bitrix_volumes/redis_data:/data
+      - ./__bitrix_volumes/redis_data:/data:rw,z
       - ./confs/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro,z
     init: true
     cgroup: private
@@ -121,9 +121,9 @@ services:
 #      - "5432:5432"
     volumes:
       # for postgresql 14.x - 17.x
-      - ./__bitrix_volumes/postgres_data:/var/lib/postgresql/data
+      - ./__bitrix_volumes/postgres_data:/var/lib/postgresql/data:rw,z
       # for postgresql 18.x - 19.x
-      #- ./__bitrix_volumes/postgres_data:/var/lib/postgresql
+      #- ./__bitrix_volumes/postgres_data:/var/lib/postgresql:rw,z
     init: true
     cgroup: private
     security_opt:
@@ -163,8 +163,8 @@ services:
 #      - "3306:3306"
 #      - "33060:33060"
     volumes:
-      - ./__bitrix_volumes/mysql_log_data:/var/log/mysql
-      - ./__bitrix_volumes/mysql_lib_data:/var/lib/mysql
+      - ./__bitrix_volumes/mysql_log_data:/var/log/mysql:rw,z
+      - ./__bitrix_volumes/mysql_lib_data:/var/lib/mysql:rw,z
     init: true
     cgroup: private
     security_opt:
@@ -204,12 +204,12 @@ services:
       #- ./confs/php83/etc/:/usr/local/etc/:ro,z
       #- ./confs/php84/etc/:/usr/local/etc/:ro,z
       - ./confs/php85/etc/:/usr/local/etc/:ro,z
-      - ./__bitrix_volumes/www_data:/opt/www/
-      - ./__bitrix_volumes/bxtemp_data:/opt/.bx_temp/
-      - ./__bitrix_volumes/msmtp_data:/opt/msmtp/
-      - ./__bitrix_volumes/browscap_data:/opt/browscap/
-      - ./__bitrix_volumes/geoip2_data:/opt/geoip2/
-      - ./__bitrix_volumes/ssl_data:/ssl/
+      - ./__bitrix_volumes/www_data:/opt/www/:rw,z
+      - ./__bitrix_volumes/bxtemp_data:/opt/.bx_temp/:rw,z
+      - ./__bitrix_volumes/msmtp_data:/opt/msmtp/:rw,z
+      - ./__bitrix_volumes/browscap_data:/opt/browscap/:rw,z
+      - ./__bitrix_volumes/geoip2_data:/opt/geoip2/:rw,z
+      - ./__bitrix_volumes/ssl_data:/ssl/:rw,z
     init: true
     cgroup: private
     security_opt:
@@ -244,9 +244,9 @@ services:
       - "8589:443"
     volumes:
       - ./confs/nginx/:/etc/nginx/:ro,z
-      - ./__bitrix_volumes/www_data:/opt/www/
-      - ./__bitrix_volumes/bxtemp_data:/opt/.bx_temp/
-      - ./__bitrix_volumes/ssl_data:/ssl/
+      - ./__bitrix_volumes/www_data:/opt/www/:rw,z
+      - ./__bitrix_volumes/bxtemp_data:/opt/.bx_temp/:rw,z
+      - ./__bitrix_volumes/ssl_data:/ssl/:rw,z
     init: true
     cgroup: private
     security_opt:
@@ -349,8 +349,8 @@ services:
       - .env
     volumes:
       - ./confs/sphinx/sphinx.conf:/opt/sphinx/conf/sphinx.conf:ro,z
-      - ./__bitrix_volumes/sphinx_lib_data:/opt/sphinx/lib
-      - ./__bitrix_volumes/sphinx_binlogs_data:/opt/sphinx/binlogs
+      - ./__bitrix_volumes/sphinx_lib_data:/opt/sphinx/lib:rw,z
+      - ./__bitrix_volumes/sphinx_binlogs_data:/opt/sphinx/binlogs:rw,z
     init: true
     cgroup: private
     security_opt:
@@ -390,11 +390,11 @@ services:
       #- ./confs/php83/etc/:/usr/local/etc/:ro,z
       #- ./confs/php84/etc/:/usr/local/etc/:ro,z
       - ./confs/php85/etc/:/usr/local/etc/:ro,z
-      - ./__bitrix_volumes/www_data:/opt/www/
-      - ./__bitrix_volumes/bxtemp_data:/opt/.bx_temp/
-      - ./__bitrix_volumes/msmtp_data:/opt/msmtp/
-      - ./__bitrix_volumes/browscap_data:/opt/browscap/
-      - ./__bitrix_volumes/geoip2_data:/opt/geoip2/
+      - ./__bitrix_volumes/www_data:/opt/www/:rw,z
+      - ./__bitrix_volumes/bxtemp_data:/opt/.bx_temp/:rw,z
+      - ./__bitrix_volumes/msmtp_data:/opt/msmtp/:rw,z
+      - ./__bitrix_volumes/browscap_data:/opt/browscap/:rw,z
+      - ./__bitrix_volumes/geoip2_data:/opt/geoip2/:rw,z
     init: true
     cgroup: private
     security_opt:
@@ -428,7 +428,7 @@ services:
       - .env
       - .env_ssl
     volumes:
-      - ./__bitrix_volumes/ssl_data:/ssl/
+      - ./__bitrix_volumes/ssl_data:/ssl/:rw,z
     init: true
     cgroup: private
     security_opt:
@@ -465,7 +465,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./__bitrix_volumes/ssl_data:/ssl/
+      - ./__bitrix_volumes/ssl_data:/ssl/:rw,z
     init: true
     cgroup: private
     security_opt:
